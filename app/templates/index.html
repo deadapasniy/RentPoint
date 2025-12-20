@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center mb-5">
+    <div class="col-lg-10">
+        <div class="search-container p-4 bg-white rounded-4 shadow-sm">
+            <h2 class="mb-4 fw-bold text-dark">Знайдіть ідеальне місце</h2>
+
+            <form action="/" method="get" class="row g-3 align-items-end">
+
+                <div class="col-md-5">
+                    <label class="form-label text-muted small fw-bold text-uppercase">Що шукаємо?</label>
+                    <div class="position-relative">
+                        <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+
+                        <input type="text"
+                               name="search"
+                               class="form-control ps-5"
+                               placeholder="Місто, готель..."
+                               value="{{ request.args.get('search', '') }}">
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label text-muted small fw-bold text-uppercase">Сортування</label>
+                    <select name="sort" class="form-select shadow-none" onchange="this.form.submit()">
+                        <option value="newest" {% if current_sort == 'newest' %}selected{% endif %}>Спочатку нові</option>
+                        <option value="price_asc" {% if current_sort == 'price_asc' %}selected{% endif %}>Від дешевих</option>
+                        <option value="price_desc" {% if current_sort == 'price_desc' %}selected{% endif %}>Від дорогих</option>
+                        <option value="city" {% if current_sort == 'city' %}selected{% endif %}>По місту (А-Я)</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3 d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg">Знайти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold m-0 text-dark">Доступні варіанти</h4>
+    <span class="text-muted small">Знайдено: {{ apartments|length }}</span>
+</div>
+
+<div class="row">
+    {% for apartment in apartments %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 border-0 shadow-sm hover-effect">
+
+            <div class="position-relative">
+                <img src="{{ url_for('static', filename='uploads/' + (apartment[5] if apartment[5] else 'default.jpg')) }}"
+                     class="card-img-top rounded-top-4"
+                     alt="{{ apartment[0] }}"
+                     style="height: 220px; object-fit: cover;">
+
+                <span class="position-absolute top-0 end-0 m-3 px-3 py-1 rounded-pill fw-bold bg-white text-primary shadow-sm">
+                    {{ apartment[2] }} грн
+                </span>
+            </div>
+
+            <div class="card-body">
+                <div class="mb-2">
+                    <h5 class="card-title fw-bold text-truncate" title="{{ apartment[0] }}">{{ apartment[0] }}</h5>
+                    <p class="text-muted small mb-0"><i class="bi bi-geo-alt-fill me-1 text-primary"></i>{{ apartment[1] }}</p>
+                </div>
+                <p class="card-text text-muted small text-truncate">{{ apartment[3] }}</p>
+            </div>
+
+            <div class="card-footer bg-white border-0 pt-0 pb-4 px-4">
+                <a href="{{ url_for('apartment_detail', apartment_id=apartment[4]) }}" class="btn btn-success w-100 btn-cta shadow-sm">
+                    Забронювати
+                </a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center py-5">
+        <i class="bi bi-search display-1 text-muted opacity-25"></i>
+        <h3 class="text-muted mt-3">Нічого не знайдено</h3>
+        <p>Спробуйте змінити параметри пошуку</p>
+        <a href="/" class="btn btn-outline-primary">Скинути фільтри</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

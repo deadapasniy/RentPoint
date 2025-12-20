@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 p-4" style="box-shadow: var(--shadow-soft);">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold m-0">Редагування</h3>
+                <span class="badge bg-warning text-dark">Режим правки</span>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-uppercase small text-muted">Назва</label>
+                    <input type="text" name="title" class="form-control form-control-lg" value="{{ apartment[3] }}" required>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold text-uppercase small text-muted">Місто</label>
+                        <input type="text" class="form-control form-control-lg" value="{{ city }}" disabled style="background-color: #eee;">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold text-uppercase small text-muted">Ціна (грн)</label>
+                        <input type="number" name="price" class="form-control form-control-lg" value="{{ apartment[5] }}" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-uppercase small text-muted">Адреса</label>
+                    <input type="text" name="address" class="form-control" value="{{ apartment[6] }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-uppercase small text-muted">Опис</label>
+                    <textarea name="description" class="form-control" rows="4">{{ apartment[4] }}</textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-uppercase small text-muted">Оновити фото</label>
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <img src="{{ url_for('static', filename='uploads/' + (apartment[9] if apartment[9] else 'default.jpg')) }}" width="60" height="60" class="rounded object-fit-cover">
+                        <input type="file" name="image" class="form-control" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg">Зберегти зміни</button>
+                    <a href="{{ url_for('apartment_detail', apartment_id=apartment[0]) }}" class="btn btn-outline-secondary">Скасувати</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

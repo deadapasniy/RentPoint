@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-lg-10">
+        <div class="auth-wrapper row g-0">
+
+            <div class="col-md-5 auth-left d-none d-md-flex flex-column text-center">
+                <i class="bi bi-person-plus-fill display-1 mb-3" style="opacity: 0.8;"></i>
+                <h2 class="text-white">Приєднуйтесь</h2>
+                <p class="text-white-50">Створіть акаунт, щоб отримати доступ до всіх можливостей сервісу.</p>
+            </div>
+
+            <div class="col-md-7 auth-right bg-white">
+                <h3 class="mb-4 fw-bold text-dark">Реєстрація</h3>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }} mb-4" role="alert">
+                    {{ message }}
+                </div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
+
+                <form method="POST">
+                    <div class="mb-4">
+                        <label class="form-label text-muted small fw-bold text-uppercase">Повне ім'я</label>
+                        <input type="text" name="full_name" class="form-control form-control-lg" placeholder="Іван Іваненко" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label text-muted small fw-bold text-uppercase">Email</label>
+                        <input type="email" name="email" class="form-control form-control-lg" placeholder="example@mail.com" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label text-muted small fw-bold text-uppercase">Пароль</label>
+                        <input type="password" name="password" class="form-control form-control-lg" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 btn-lg mb-3">Зареєструватись</button>
+
+                    <p class="text-center text-muted">
+                        Вже є акаунт? <a href="/login" class="fw-bold">Увійти</a>
+                    </p>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 p-4" style="box-shadow: var(--shadow-soft);">
+            <div class="text-center mb-4">
+                <h3 class="fw-bold">Додати нове оголошення</h3>
+                <p class="text-muted">Заповніть деталі, щоб гості могли знайти ваше житло.</p>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-uppercase small text-muted">Назва</label>
+                    <input type="text" name="title" class="form-control form-control-lg" placeholder="Напр: Затишна квартира в центрі" required>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-bold text-uppercase small text-muted">Місто</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="bi bi-geo-alt"></i></span>
+                            <input type="text" name="city" class="form-control form-control-lg border-start-0 ps-0" placeholder="Київ" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-bold text-uppercase small text-muted">Ціна за ніч (грн)</label>
+                        <input type="number" name="price" class="form-control form-control-lg" placeholder="0.00" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-uppercase small text-muted">Адреса</label>
+                    <input type="text" name="address" class="form-control" placeholder="Вулиця, номер будинку" required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-uppercase small text-muted">Опис</label>
+                    <textarea name="description" class="form-control" rows="4" placeholder="Розкажіть про переваги вашого житла..."></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-uppercase small text-muted">Фотографії</label>
+                    <input type="file" name="images" class="form-control" accept="image/*" multiple>
+                    <div class="form-text">Рекомендуємо завантажувати якісні горизонтальні фото.</div>
+                </div>
+
+                <div class="d-grid mt-5">
+                    <button type="submit" class="btn btn-primary btn-lg">Опублікувати</button>
+                    <a href="/" class="btn btn-link text-muted mt-2">Скасувати</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

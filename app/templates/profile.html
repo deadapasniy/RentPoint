@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card p-3 h-100">
+            <div class="text-center mb-4 mt-3">
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto mb-3 fw-bold" style="width: 80px; height: 80px; font-size: 2rem;">
+                    {{ current_user.name[0] }}
+                </div>
+                <h5 class="fw-bold">{{ current_user.name }}</h5>
+                <p class="text-muted small">{{ current_user.email }}</p>
+            </div>
+
+            <div class="nav flex-column sidebar-nav nav-pills" id="v-pills-tab" role="tablist">
+                <button class="nav-link active text-start" id="v-pills-trips-tab" data-bs-toggle="pill" data-bs-target="#v-pills-trips" type="button">
+                    <i class="bi bi-suitcase-lg-fill"></i> Мої поїздки
+                </button>
+                <button class="nav-link text-start" id="v-pills-listings-tab" data-bs-toggle="pill" data-bs-target="#v-pills-listings" type="button">
+                    <i class="bi bi-houses-fill"></i> Мої оголошення
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-9">
+        <div class="tab-content" id="v-pills-tabContent">
+
+            <div class="tab-pane fade show active" id="v-pills-trips">
+                <h3 class="mb-4 fw-bold">Історія бронювань</h3>
+
+                {% if bookings %}
+                {% for booking in bookings %}
+                <div class="card mb-3 p-3 d-flex flex-row align-items-center justify-content-between">
+                    <div>
+                        <h5 class="fw-bold mb-1">{{ booking[1] }}</h5>
+                        <p class="text-muted small mb-0"><i class="bi bi-calendar-event me-1"></i>{{ booking[3] }} — {{ booking[4] }}</p>
+                        <p class="text-muted small"><i class="bi bi-geo-alt me-1"></i>{{ booking[2] }}</p>
+                    </div>
+                    <div class="text-end">
+                        <h5 class="fw-bold text-primary">{{ booking[5] }} грн</h5>
+                        {% if booking[6] == 'confirmed' %}
+                        <span class="badge badge-confirmed rounded-pill px-3 py-2">Підтверджено</span>
+                        {% elif booking[6] == 'cancelled' %}
+                        <span class="badge badge-cancelled rounded-pill px-3 py-2">Скасовано</span>
+                        {% else %}
+                        <span class="badge badge-pending rounded-pill px-3 py-2">Очікує</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="text-center py-5 bg-white rounded-4 shadow-sm">
+                    <i class="bi bi-calendar-x display-4 text-muted mb-3"></i>
+                    <p class="text-muted">У вас поки немає бронювань.</p>
+                    <a href="/" class="btn btn-primary">Знайти житло</a>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="tab-pane fade" id="v-pills-listings">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="fw-bold m-0">Мої об'єкти</h3>
+                    <a href="{{ url_for('create_apartment') }}" class="btn btn-primary btn-sm px-3">
+                        <i class="bi bi-plus-lg me-1"></i> Додати
+                    </a>
+                </div>
+
+                <div class="row">
+                    {% for apt in my_listings %}
+                    <div class="col-md-6 mb-4"> <div class="card h-100">
+                        <div class="position-relative">
+                            <img src="{{ url_for('static', filename='uploads/' + (apt[3] if apt[3] else 'default.jpg')) }}"
+                                 class="card-img-top"
+                                 style="height: 160px; object-fit: cover;">
+                            <span class="position-absolute top-0 end-0 m-2 px-2 py-1 rounded small fw-bold bg-white text-dark shadow-sm">
+                        {{ apt[2] }} грн
+                    </span>
+                        </div>
+
+                        <div class="card-body">
+                            <h6 class="fw-bold text-truncate mb-3" title="{{ apt[1] }}">{{ apt[1] }}</h6>
+
+                            <div class="d-grid gap-2">
+                                <div class="btn-group">
+                                    <a href="{{ url_for('apartment_detail', apartment_id=apt[0]) }}" class="btn btn-sm btn-outline-secondary" title="Переглянути">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{{ url_for('edit_apartment', apartment_id=apt[0]) }}" class="btn btn-sm btn-outline-secondary w-100">
+                                        <i class="bi bi-pencil me-1"></i> Редагувати
+                                    </a>
+                                </div>
+
+                                <form action="{{ url_for('delete_apartment', apartment_id=apt[0]) }}" method="POST" onsubmit="return confirm('Ви впевнені, що хочете видалити це оголошення? Цю дію не можна скасувати.');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger w-100">
+                                        <i class="bi bi-trash me-1"></i> Видалити
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                    {% else %}
+                    <div class="col-12 text-center py-5 bg-white rounded-4 shadow-sm">
+                        <i class="bi bi-house-add display-4 text-muted mb-3 opacity-50"></i>
+                        <p class="text-muted">Ви поки не здаєте житло.</p>
+                        <a href="{{ url_for('create_apartment') }}" class="btn btn-primary">Створити оголошення</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,195 @@
+:root {
+    --primary-color: #6C5DD3;
+    --primary-hover: #5746BED;
+    --secondary-color: #FF754C;
+    --background-color: #F7F7F9;
+    --surface-color: #FFFFFF;
+    --text-dark: #1B1D21;
+    --text-muted: #808191;
+
+    --status-success: #45B36B;
+    --status-pending: #FFAD33;
+    --status-error: #FF4D4D;
+
+    --shadow-soft: 0px 14px 40px rgba(108, 93, 211, 0.15);
+    --shadow-card: 0px 4px 20px rgba(0, 0, 0, 0.05);
+    --radius-main: 12px;
+    --radius-card: 20px;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-dark);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: 0.3s;
+}
+
+.btn {
+    border-radius: var(--radius-main);
+    padding: 10px 24px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(108, 93, 211, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: #5746BE;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(108, 93, 211, 0.4);
+}
+
+.btn-success, .btn-cta {
+    background-color: var(--secondary-color) !important;
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 117, 76, 0.3);
+}
+
+.btn-success:hover, .btn-cta:hover {
+    background-color: #e8633d !important;
+    transform: translateY(-2px);
+}
+
+.btn-secondary, .btn-outline-secondary {
+    background-color: transparent;
+    border: 2px solid #E4E4E4;
+    color: var(--text-muted);
+}
+
+.btn-secondary:hover {
+    background-color: #F0EFFF;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.card {
+    background-color: var(--surface-color);
+    border: none;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-soft);
+}
+
+.card-title {
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.card-text {
+    color: var(--text-muted);
+}
+
+.form-control, .form-select {
+    background-color: #F7F7F9;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 12px 15px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #fff;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(108, 93, 211, 0.1);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+.navbar {
+    background-color: var(--surface-color) !important;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.03);
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    color: var(--primary-color) !important;
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    color: var(--text-muted) !important;
+    font-weight: 600;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-color) !important;
+}
+
+.search-container {
+    background: var(--surface-color);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 40px;
+}
+
+.sidebar-nav .nav-link {
+    border-radius: 12px;
+    padding: 12px 20px;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-nav .nav-link.active {
+    background-color: #F0EFFF;
+    color: var(--primary-color) !important;
+    border-left: 4px solid var(--primary-color);
+}
+
+.auth-wrapper {
+    min-height: 80vh;
+    display: flex;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    background: white;
+}
+
+.auth-left {
+    background: linear-gradient(135deg, #6C5DD3 0%, #8B7AE8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 40px;
+}
+
+.auth-right {
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.badge-confirmed { background-color: rgba(69, 179, 107, 0.1); color: #45B36B; }
+.badge-pending { background-color: rgba(255, 173, 51, 0.1); color: #FFAD33; }
+.badge-cancelled { background-color: rgba(255, 77, 77, 0.1); color: #FF4D4D; }
